@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class relationship explorer | UCS202</title><link rel="stylesheet" href="../style.css"></head>
+<body><header><p class="eyebrow">UCS202 · सीखने की गतिविधि · CO2</p><h1>Class relationship explorer</h1><p>देखें कि interface reference के माध्यम से Java object का कौन-सा व्यवहार चलता है।</p><nav><a href="index.html">हिंदी होम</a><a href="../activity.html">English activity</a></nav><p class="note">अनुवाद प्रारूप: जावा शब्दावली की सहकर्मी समीक्षा लंबित।</p></header>
+<main><section><h2>परिदृश्य</h2><p><code>Notifier</code> नाम का interface <code>send(String message)</code> method देता है। <code>EmailNotifier</code> और <code>SmsNotifier</code> classes इसे implement करती हैं। एक service के पास <code>Notifier</code> reference है और वह <code>send</code> को call करती है।</p><p>यदि reference, <code>SmsNotifier</code> object को दिखाता है, तो कौन-सा implementation चलेगा?</p><button onclick="show('sms')">अनुमान: SMS implementation</button> <button onclick="show('email')">अनुमान: Email implementation</button><div id="output" aria-live="polite">एक विकल्प चुनें और प्रतिक्रिया देखें।</div></section>
+<section><h2>Code model देखें</h2><pre><code>interface Notifier { void send(String message); }
+class SmsNotifier implements Notifier {
+  public void send(String message) { System.out.println("SMS: " + message); }
+}
+Notifier n = new SmsNotifier();
+n.send("Lab starts at 10");</code></pre><p>समझाएँ कि घोषित reference type और runtime object दोनों क्यों महत्त्वपूर्ण हैं। फिर एक नया implementation और उसका एक test सुझाएँ।</p></section></main>
+<script>function show(choice){const o=document.getElementById('output');o.textContent=choice==='sms'?'सही। Runtime object SmsNotifier है, इसलिए उसका method चलता है। Interface type बताता है कि reference से कौन-से methods उपलब्ध हैं।':'इस उदाहरण में नहीं। Object SmsNotifier है, इसलिए उसका implementation चलता है। Reference type फिर भी उपलब्ध methods को सीमित करता है।'}</script></body></html>
